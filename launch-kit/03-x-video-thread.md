@@ -5,7 +5,7 @@
 
 Prose rules in coding agents fade once context grows.
 
-We fixed coding agents drifting from engineering standards when executing agentic-architect workflows by pairing a concise SKILL.md workflow with a zero-dependency Python stdlib auditor (exit codes 0/1/2).
+We fixed coding agents drifting from engineering standards when executing flight-deck workflows by pairing a concise SKILL.md workflow with a zero-dependency Python stdlib auditor (exit codes 0/1/2).
 
 Runs across Antigravity, Claude Code, Gemini CLI, Cursor & Windsurf with a 1-command install.
 
@@ -17,10 +17,10 @@ Here is the 20-second before/after terminal run:
 ## Reply 1 (Post Immediately After Post 1)
 
 Open-source repo (MIT, zero pip/npm deps):
-https://github.com/aroucadi/claude_skills_up
+https://github.com/aroucadi/openai_skills_up
 
 1-line install (Claude Code):
-git clone --depth 1 https://github.com/aroucadi/claude_skills_up.git ~/.claude/skills/agentic-architect
+git clone --depth 1 https://github.com/aroucadi/openai_skills_up.git ~/.claude/skills/flight-deck
 
 (Antigravity, Gemini CLI, Cursor & Windsurf 1-liners are in the README.)
 

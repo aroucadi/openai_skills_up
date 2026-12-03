@@ -52,7 +52,7 @@ Run the complete local simulator and deterministic verifier in a single command:
 
 ```bash
 # Clone and launch local simulator (Node 20+)
-git clone https://github.com/aroucadi/claude_skills_up.git && cd claude_skills_up && npm install && npm run dev
+git clone https://github.com/aroucadi/openai_skills_up.git && cd openai_skills_up && npm install && npm run dev
 ```
 
 The flight simulator cockpit is immediately available at `http://localhost:5173`.
@@ -63,13 +63,13 @@ Install the `flight-deck` skill into your agent harness with zero third-party de
 
 ```bash
 # Google Antigravity
-git clone --depth 1 https://github.com/aroucadi/claude_skills_up.git ~/.gemini/config/skills/flight-deck
+git clone --depth 1 https://github.com/aroucadi/openai_skills_up.git ~/.gemini/config/skills/flight-deck
 
 # Claude Code
-git clone --depth 1 https://github.com/aroucadi/claude_skills_up.git ~/.claude/skills/flight-deck
+git clone --depth 1 https://github.com/aroucadi/openai_skills_up.git ~/.claude/skills/flight-deck
 
 # Cursor (project-level)
-git clone --depth 1 https://github.com/aroucadi/claude_skills_up.git .cursor/skills/flight-deck
+git clone --depth 1 https://github.com/aroucadi/openai_skills_up.git .cursor/skills/flight-deck
 ```
 
 ### Deterministic CLI Verification (Python Standard Library Only)
