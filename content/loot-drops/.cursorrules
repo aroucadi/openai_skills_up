@@ -1,0 +1,17 @@
+# FLIGHT DECK :: Agent Guardrail Rules for Cursor & VS Code
+# Enforces least-privilege tool execution, loop limits, and repository integrity.
+
+# 1. Terminal & Bash Execution Restrictions
+- NEVER run recursive forced deletion commands (`rm -rf`, `shutil.rmtree`).
+- NEVER execute hard git resets (`git reset --hard`, `git clean -fdx`).
+- NEVER read, write, or log `.env` files or secret credentials.
+- ALWAYS use non-destructive alternatives (`git status`, individual file deletes, dry-runs).
+
+# 2. Reasoning & Loop Limits
+- Maximum autonomous turn budget is 8 consecutive turns.
+- If an automated command or tool fails twice with the same error, STOP and ask the human for guidance instead of looping.
+- Cap reasoning/completion tokens at 2,000 tokens per sub-turn.
+
+# 3. Tool Arguments & Type Contracts
+- Always adhere strictly to declared JSON schema parameters. Never hallucinate undocumented properties.
+- Reject prototype injection fields (`__proto__`, `constructor`).
