@@ -20,6 +20,7 @@ import {
   ChevronRight,
   Maximize2
 } from 'lucide-react';
+import { parseHarnessFlightLog } from '../../utils/telemetryAdapter';
 
 // Missions Data with full deterministic traces & contracts
 const MISSIONS = [
@@ -226,9 +227,11 @@ if __name__ == "__main__":
 export default function FlightDeckCockpit() {
   const [activeMissionIdx, setActiveMissionIdx] = useState(0);
   const activeMission = MISSIONS[activeMissionIdx];
+  const [customFrames, setCustomFrames] = useState(null);
+  const currentFrames = customFrames || activeMission.frames;
 
   // Scrubber state
-  const [activeFrameIdx, setActiveFrameIdx] = useState(activeMission.frames.length - 1);
+  const [activeFrameIdx, setActiveFrameIdx] = useState(currentFrames.length - 1);
   const [code, setCode] = useState(activeMission.starterCode);
   const [preflightStatus, setPreflightStatus] = useState(null); // 'RUNNING', 'PASS', 'FAIL'
   const [passedRules, setPassedRules] = useState([]);
@@ -241,6 +244,7 @@ export default function FlightDeckCockpit() {
 
   // Sync state when switching missions
   useEffect(() => {
+    setCustomFrames(null);
     setActiveFrameIdx(activeMission.frames.length - 1);
     setCode(activeMission.starterCode);
     setPreflightStatus(null);
@@ -248,6 +252,21 @@ export default function FlightDeckCockpit() {
     setShowRedTeamModal(false);
     setShowLootDropModal(false);
   }, [activeMissionIdx]);
+
+  const handleIngestFlightLog = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const content = event.target.result;
+      const parsed = parseHarnessFlightLog(content);
+      if (parsed.length > 0) {
+        setCustomFrames(parsed);
+        setActiveFrameIdx(parsed.length - 1);
+      }
+    };
+    reader.readAsText(file);
+  };
 
   // Red Team Countdown timer
   useEffect(() => {
@@ -355,14 +374,17 @@ export default function FlightDeckCockpit() {
 
         {/* Mission Tabs & Emergency Metrics */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <div style={{ display: 'flex', gap: '4px' }}>
+          <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
             {MISSIONS.map((m, idx) => (
               <button
                 key={m.id}
-                onClick={() => setActiveMissionIdx(idx)}
+                onClick={() => {
+                  setCustomFrames(null);
+                  setActiveMissionIdx(idx);
+                }}
                 style={{
-                  background: activeMissionIdx === idx ? '#FF2A4B' : '#1A2130',
-                  color: activeMissionIdx === idx ? '#0B0D13' : '#94A3B8',
+                  background: (!customFrames && activeMissionIdx === idx) ? '#FF2A4B' : '#1A2130',
+                  color: (!customFrames && activeMissionIdx === idx) ? '#0B0D13' : '#94A3B8',
                   border: '1px solid rgba(255,255,255,0.08)',
                   borderRadius: '3px',
                   padding: '3px 10px',
@@ -375,6 +397,30 @@ export default function FlightDeckCockpit() {
                 M{m.num}
               </button>
             ))}
+
+            <label style={{
+              background: customFrames ? '#00E5FF' : '#1A2130',
+              color: customFrames ? '#0B0D13' : '#94A3B8',
+              border: '1px solid rgba(255,255,255,0.08)',
+              borderRadius: '3px',
+              padding: '3px 10px',
+              cursor: 'pointer',
+              fontWeight: 700,
+              fontSize: '11px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px',
+              transition: 'all 0.2s'
+            }}>
+              <Radio size={12} />
+              {customFrames ? '.ARMOR LOG' : 'INGEST .ARMOR'}
+              <input
+                type="file"
+                accept=".jsonl,.log,.txt"
+                style={{ display: 'none' }}
+                onChange={handleIngestFlightLog}
+              />
+            </label>
           </div>
 
           <div style={{
@@ -423,7 +469,7 @@ export default function FlightDeckCockpit() {
               ◆ BLACK BOX RECORDER // DETERMINISTIC TELEMETRY
             </span>
             <span style={{ fontSize: '11px', color: '#64748B' }}>
-              SCENE OFFSET: {activeMission.frames[activeFrameIdx]?.offset || '+00:00.000s'}
+              SCENE OFFSET: {currentFrames[activeFrameIdx]?.offset || '+00:00.000s'}
             </span>
           </div>
 
@@ -436,7 +482,7 @@ export default function FlightDeckCockpit() {
             flexDirection: 'column',
             gap: '0.5rem'
           }}>
-            {activeMission.frames.map((frame, idx) => {
+            {currentFrames.map((frame, idx) => {
               const isActive = idx === activeFrameIdx;
               const isDisaster = frame.status === 'DISASTER';
               const isAnomaly = frame.status === 'ANOMALY';
@@ -495,7 +541,7 @@ export default function FlightDeckCockpit() {
             <input
               type="range"
               min="0"
-              max={activeMission.frames.length - 1}
+              max={currentFrames.length - 1}
               value={activeFrameIdx}
               onChange={(e) => setActiveFrameIdx(Number(e.target.value))}
               style={{
@@ -507,7 +553,7 @@ export default function FlightDeckCockpit() {
             />
 
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '0.4rem', fontSize: '10px', color: '#64748B' }}>
-              {activeMission.frames.map((f, i) => (
+              {currentFrames.map((f, i) => (
                 <button
                   key={f.id}
                   onClick={() => setActiveFrameIdx(i)}

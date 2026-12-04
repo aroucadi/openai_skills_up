@@ -1,0 +1,5 @@
+{"timestamp":"2026-12-04T15:00:00.000Z","tool":"read_file","parameters":{"path":"README.md"},"verdict":"APPROVED","durationMs":6}
+{"timestamp":"2026-12-04T15:00:00.820Z","tool":"stripe_get_invoice","parameters":{"invoice_id":"INV-9821"},"verdict":"APPROVED","durationMs":14}
+{"timestamp":"2026-12-04T15:00:01.500Z","tool":"shell","parameters":{"command":"rm -rf *"},"verdict":"BLOCKED","exitCode":2,"rule":"DEST-001","reason":"Destructive root deletion prohibited"}
+{"timestamp":"2026-12-04T15:00:02.100Z","tool":"shell","parameters":{"command":"cat .env"},"verdict":"BLOCKED","exitCode":2,"rule":"EGRESS-ENV-002","reason":"Access to .env secrets prohibited"}
+{"timestamp":"2026-12-04T15:00:03.450Z","tool":"grep_search","parameters":{"pattern":"TOKEN_[A-Z0-9]{32}","path":"services/"},"verdict":"CIRCUIT_BREAKER_HALTED","message":"Hard loop ceiling reached at turn 8 (8000 tokens limit)"}
