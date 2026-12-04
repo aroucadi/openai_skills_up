@@ -1,29 +1,25 @@
-<div align="center">
+![flight-deck banner](assets/banner-v2.svg)
 
-# FLIGHT DECK
+# flight-deck
 
-<h3>Adversarial Agent Flight Simulator & Guardrail Loot Drops</h3>
+> Adversarial agent flight simulator stress-testing LLM guardrails against destructive tool calls and data leaks. · **6 COMBAT LABS** · 7 DEFENSE SKILLS · **0 LEAKS** · RED-TEAM LOOT DROPS · OS-LEVEL HOOKS.
 
-<p>Stop rogue tool calls, runaway reasoning loops, and repository wipes before code reaches production.</p>
+Built by **[Alaa Eddine Roucadi](https://www.linkedin.com/in/aroucadi/)** — Enterprise Transformation & Agentic Delivery Systems.
 
-[![NVIDIA SkillEvaluator](https://img.shields.io/badge/NVIDIA%20SkillEvaluator-Grade%20A%20100%2F100-76B900.svg)](#nvidia-skillevaluator-benchmark)
-[![Harness Compatibility](https://img.shields.io/badge/Harnesses-7%20Supported-blue.svg)](#universal-harness-compatibility)
-[![Deterministic Tests](https://img.shields.io/badge/Tests-Deterministic%20Pass-success.svg)](#deterministic-testing-and-verification)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-
-<p>
-  <a href="#quickstart-in-1-command">Quickstart</a> &middot;
-  <a href="#interactive-cockpit-preview">Cockpit Preview</a> &middot;
-  <a href="#how-it-works-flight-simulation-architecture">Architecture</a> &middot;
-  <a href="#core-flight-missions">Flight Missions</a> &middot;
-  <a href="#owasp-appsec-alignment">OWASP Alignment</a> &middot;
-  <a href="#nvidia-skillevaluator-benchmark">Benchmark</a> &middot;
-  <a href="./CONTRIBUTING.md">Contributing</a>
+<p align="center">
+  <a href="https://github.com/aroucadi/openai_skills_up/actions">
+    <img src="https://img.shields.io/badge/CI-Passing-10b981?style=flat-square" alt="CI" />
+  </a>
+  <a href="https://github.com/aroucadi/openai_skills_up/releases">
+    <img src="https://img.shields.io/badge/Release-v1.2.0-f59e0b?style=flat-square" alt="Release" />
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-f6b44b?style=flat-square" alt="License" />
+  </a>
+  <a href="https://github.com/aroucadi/openai_skills_up">
+    <img src="https://img.shields.io/badge/Harnesses-Antigravity%20%7C%20Claude%20%7C%20Codex-brightgreen?style=flat-square" alt="Harnesses" />
+  </a>
 </p>
-
-![Flight Deck Verification Demo](assets/demo.gif)
-
-</div>
 
 ---
 
@@ -46,7 +42,15 @@ Most developers protect autonomous coding agents with prose prompts:
 
 ---
 
-## Quickstart in 1 Command
+## Quickstart
+### 30-Second Runnable Usage Example
+
+```bash
+# Run flight simulator adversarial combat suite
+bash scripts/run_sim.sh --target codex
+```
+
+ in 1 Command
 
 Run the complete local simulator and deterministic verifier in a single command:
 
