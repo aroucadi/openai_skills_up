@@ -43,6 +43,16 @@ Most developers protect autonomous coding agents with prose prompts:
 ---
 
 ## Quickstart
+
+### 🌐 Live Web Cockpit (Zero Install)
+Experience adversarial agent failure recovery directly in your browser:
+
+👉 **[Launch Live Cockpit](https://aroucadi.github.io/openai_skills_up/)**
+
+* Runs 100% offline in client browser memory (Web Workers).
+* Replay runaway loops, schema drifts, and rogue shell wipes.
+* Zero API keys, zero network tokens, zero cloud credit burn.
+
 ### 30-Second Runnable Usage Example
 
 ```bash
@@ -50,7 +60,7 @@ Most developers protect autonomous coding agents with prose prompts:
 bash scripts/run_sim.sh --target codex
 ```
 
- in 1 Command
+### Local Quickstart in 1 Command
 
 Run the complete local simulator and deterministic verifier in a single command:
 
